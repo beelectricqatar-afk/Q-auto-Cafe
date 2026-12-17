@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Data } from '../../app/useData'
 import type { MenuItem } from '../../db/schema'
-import { formatQar } from '../../domain/money'
+import { priceLabel } from '../../domain/addOns'
 
 export function MenuGrid({ data, onPick }: { data: Data; onPick: (i: MenuItem) => void }) {
   const cats = [...data.categories].sort((a, b) => a.sortOrder - b.sortOrder)
@@ -32,7 +32,7 @@ export function MenuGrid({ data, onPick }: { data: Data; onPick: (i: MenuItem) =
             <span>{i.name}</span>
             {/* Add-ons are free; anything else priced at 0 still shows it, so a
                 missing price stays visible rather than reading as deliberate. */}
-            <span style={{ color: 'var(--muted)', fontWeight: 600 }}>{i.addOn ? 'Free' : formatQar(i.price)}</span>
+            <span style={{ color: 'var(--muted)', fontWeight: 600 }}>{priceLabel(i)}</span>
           </button>
         ))}
       </div>

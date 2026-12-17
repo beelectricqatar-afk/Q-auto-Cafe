@@ -69,7 +69,7 @@ export interface PurchaseLine {
 export interface PurchaseRecord { lines: PurchaseLine[]; receiptFileId?: string }
 export interface Category { id: string; name: string; sortOrder: number }
 export interface RecipeLine { ingredientId: string; qty: number }
-// `addOn` marks a free extra (chocolate flakes, an extra sugar). It shows as
+// `addOn` marks an extra (chocolate flakes, an extra shot). At price 0 it shows as
 // "Free" rather than QAR 0.00, and still deducts its recipe from stock. The
 // flag is explicit so a genuine item left at price 0 by mistake keeps showing a
 // price and stays visible as a problem.
